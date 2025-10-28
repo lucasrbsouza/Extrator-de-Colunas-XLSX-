@@ -1,0 +1,231 @@
+/* --- Reset Básico e Variáveis --- */
+:root {
+    --primary-color: #007bff;
+    --primary-hover: #0056b3;
+    --background-color: #f4f7f6;
+    --container-bg: #ffffff;
+    --text-color: #333;
+    --border-color: #ddd;
+    --success-color: #28a745;
+    --error-color: #dc3545;
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Layout Principal --- */
+.header {
+    background-color: var(--container-bg);
+    border-bottom: 1px solid var(--border-color);
+    padding: 20px 0;
+    text-align: center;
+}
+
+.header h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+}
+
+.container {
+    max-width: 600px;
+    width: 90%;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: var(--container-bg);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1rem;
+    color: #555;
+}
+
+.footer {
+    text-align: center;
+    padding: 20px 0;
+    margin-top: auto;
+    color: #888;
+    font-size: 0.875rem;
+}
+
+/* --- Formulário e Upload (UI/UX) --- */
+#upload-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.file-drop-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    border: 2px dashed var(--border-color);
+    border-radius: 8px;
+    background-color: #fdfdfd;
+    text-align: center;
+    transition: background-color 0.2s, border-color 0.2s;
+    position: relative;
+    cursor: pointer;
+}
+
+/* Feedback visual ao arrastar (UX) */
+.file-drop-area.dragover {
+    background-color: #e9f5ff;
+    border-color: var(--primary-color);
+}
+
+.file-drop-area .file-msg {
+    font-weight: 500;
+    color: #555;
+}
+.file-drop-area .file-or {
+    margin: 10px 0;
+    color: #999;
+    font-size: 0.875rem;
+}
+
+.file-label {
+    color: var(--primary-color);
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+/* Esconde o input real, mas o mantém acessível */
+#file-input {
+    opacity: 0;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    cursor: pointer;
+}
+
+/* Botão de Envio */
+#submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 1rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    padding: 12px 20px;
+    cursor: pointer;
+    transition: background-color 0.2s, opacity 0.2s;
+    height: 44px; /* Altura fixa para o spinner */
+}
+
+#submit-button:hover {
+    background-color: var(--primary-hover);
+}
+
+#submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* --- Feedback (Loading, Erro, Sucesso) --- */
+.hidden {
+    display: none !important;
+}
+
+/* Spinner (UX) */
+.spinner {
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top: 3px solid #fff;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Container de Erro (UX) */
+#error-container {
+    margin-top: 20px;
+    background-color: #fff6f6;
+    border: 1px solid var(--error-color);
+    color: var(--error-color);
+    padding: 15px;
+    border-radius: 6px;
+    text-align: center;
+}
+
+/* Container de Resultado (UX) */
+#result-container {
+    margin-top: 30px;
+}
+
+#result-container h3 {
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.result-box {
+    position: relative;
+    background-color: #f9f9f9;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 15px;
+}
+
+#result-text {
+    font-family: 'Courier New', Courier, monospace;
+    white-space: pre-wrap; /* Quebra a linha se for muito grande */
+    word-break: break-all;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 40px; /* Espaço para o botão de copiar */
+}
+
+#copy-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e9e9e9;
+    border: none;
+    border-radius: 4px;
+    padding: 6px;
+    cursor: pointer;
+    color: #555;
+    transition: background-color 0.2s;
+}
+
+#copy-button:hover {
+    background-color: #ddd;
+}
+
+.copy-feedback {
+    display: block;
+    text-align: right;
+    font-size: 0.875rem;
+    color: var(--success-color);
+    height: 1.2em;
+    margin-top: 5px;
+}

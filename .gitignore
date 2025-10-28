@@ -1,0 +1,44 @@
+# Ambientes Virtuais (Virtual Environments)
+/venv/
+/env/
+/.venv/
+/.env/
+/activate
+/bin/
+/include/
+/lib/
+/lib64/
+/Scripts/
+
+# Arquivos de Cache do Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Arquivos de Cache de Testes
+.pytest_cache/
+.tox/
+
+# Arquivos de IDEs e Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Arquivos de Sistema Operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs e Bancos de Dados
+*.log
+*.sqlite3
+
+# Arquivos de dependências baixados
+/instance/
+uploads/
+
+# Arquivos de build e distribuição
+/build/
+/dist/
+*.egg-info/

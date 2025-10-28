@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Colunas Extraídas</title>
+     <style>
+        body { font-family: sans-serif; padding: 20px; }
+        textarea { width: 100%; height: 200px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <h1>Colunas do Arquivo CSV:</h1>
+    <textarea readonly>{{ colunas }}</textarea>
+    <br><br>
+    <a href="{{ url_for('index') }}">Enviar outro arquivo</a>
+</body>
+</html>
