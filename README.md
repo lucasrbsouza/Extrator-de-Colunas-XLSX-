@@ -2,7 +2,7 @@
 
 📄 Uma micro-ferramenta web, construída com Python (Flask) e JavaScript puro, para extrair e copiar instantaneamente os nomes das colunas (cabeçalhos) da primeira linha de qualquer arquivo Excel (.xlsx).
 
-![Uma captura de tela da aplicação mostrando a área de upload de arquivos e um resultado de exemplo.](screeshots/image.png)
+![Uma captura de tela da aplicação mostrando a área de upload de arquivos e um resultado de exemplo.](https://github.com/lucasrbsouza/Extrator-de-Colunas-XLSX-/blob/main/screeshots/image.png)
 
 ---
 
